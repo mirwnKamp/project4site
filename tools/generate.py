@@ -110,10 +110,10 @@ def grid(cards, attrs=''):
 
 def tab(key, name, desc, intro, cards):
     nav = (f'<a href="#" class="wiki__nav-item flex-sc" data-open-tab="{key}"><div class="wiki__nav-item-icon flex-cc">'
-           f'<i class="ra ra-scroll-unfurled"></i></div><div class="wiki__nav-item-info"><div class="wiki__nav-item-name">{name}</div>'
+           f'<img class="p4-menu-ico" src="wiki-page/icons/swords.svg" alt=""></div><div class="wiki__nav-item-info"><div class="wiki__nav-item-name">{name}</div>'
            f'<div class="wiki__nav-item-desc">{desc}</div></div></a>')
     box = (f'<div class="wiki__content" data-name-tab="{key}"><div class="wiki__content-title flex-sc"><div class="wiki__content-title-icon flex-cc">'
-           f'<i class="ra ra-scroll-unfurled"></i></div><div class="wiki__content-title-info"><div class="wiki__content-title-name">{name}</div>'
+           f'<img class="p4-menu-ico" src="wiki-page/icons/swords.svg" alt=""></div><div class="wiki__content-title-info"><div class="wiki__content-title-name">{name}</div>'
            f'<div class="wiki__content-title-desc">{intro}</div></div></div>{cards if isinstance(cards, str) else grid(cards)}</div>')
     return nav, box
 

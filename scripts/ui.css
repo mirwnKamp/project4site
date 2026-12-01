@@ -531,3 +531,6 @@ body.body { color: var(--p4-text); font-family: var(--p4-sans); }
     .p4-soon__big { font-size: 30px; }
     .p4-step .p4-btn { width: 100%; }
 }
+
+/* Tab menu icons */
+.p4-menu-ico, .wiki__nav-item-icon img.p4-menu-ico, .wiki__content-title-icon img.p4-menu-ico { width: 24px; height: 24px; border-radius: 0; }
