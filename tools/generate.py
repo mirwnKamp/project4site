@@ -184,7 +184,7 @@ ARCHETYPES = ['Sigel', 'Tyrr', 'Othell', 'Yul', 'Feoh', 'Iss', 'Wynn', 'Aeore']
 # their 3rd class (parentClassId); the newer races are listed by their final class id.
 RACES = [('class', 'Human', range(88, 99)), ('elf', 'Elf', range(99, 106)), ('darkElf', 'Dark Elf', range(106, 113)),
          ('orc', 'Orc', range(113, 117)), ('dwarf', 'Dwarf', range(117, 119)), ('kamael', 'Kamael', range(131, 135)),
-         ('ertheia', 'Ertheia', (188, 189)), ('samurai', 'Samurai', (268,)), ('warg', 'Warg', (259,)),
+         ('ertheia', 'Ertheia', (188, 189)), ('samurai', 'Samurai', (268,)),
          ('shinemaker', 'Shine Maker', (235,))]
 DESCRIPTIONS = os.path.join(SITE, 'tools', 'class_descriptions.json')  # hand-written class texts of the old Gameplay pages
 

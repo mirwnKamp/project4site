@@ -1,16 +1,20 @@
-// Live server status for the home page. Reads status.json next to the page; the game VPS writes it every minute
-// (tools/vps/p4-site-status). No file or bad data: the [data-live] blocks stay hidden.
+// Live server status for the home page. The game VPS writes status.json every minute (tools/vps/p4-site-status) and serves it
+// on the panel host; next to the page on previews. No file, bad or old data: the [data-live] blocks stay hidden.
 // Shape: {"updated": 1795335063, "game": true, "login": true, "bosses": [{"name": "Antharas", "state": "alive"|"dead"|"busy"}]}
 (function () {
   if (!window.fetch || !document.querySelector('[data-live]')) return;
   var STATES = { alive: 'Alive', dead: 'Dead', busy: 'In battle / waiting' };
   var text = function (el, s) { if (el) el.textContent = s; };
 
-  fetch('status.json', { cache: 'no-store' }).then(function (r) {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then(function (s) {
+  var read = function (url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  };
+  read('https://acp-test.l2project4.com/status.json').catch(function () { return read('status.json'); }).then(function (s) {
     if (typeof s.game !== 'boolean' || !Array.isArray(s.bosses)) return;
+    if (!(Date.now() / 1000 - s.updated < 600)) return; // the writer stopped: the state is not known
     var up = s.game && s.login !== false;
     text(document.querySelector('[data-status-game]'), up ? 'Online' : 'Offline');
     var dot = document.querySelector('[data-status-dot]');

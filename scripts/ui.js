@@ -5,7 +5,7 @@
   // Pages are linked without ".html" (GitHub Pages serves /items as items.html). Names here are clean too.
   var clean = function (path) { var n = path.split('#')[0].split('?')[0].split('/').pop().replace(/\.html$/, ''); return n || 'index'; };
   var page = function () { return clean(location.pathname); };
-  var racePages = ['class', 'elf', 'darkElf', 'orc', 'dwarf', 'kamael', 'ertheia', 'samurai', 'warg', 'shinemaker'];
+  var racePages = ['class', 'elf', 'darkElf', 'orc', 'dwarf', 'kamael', 'ertheia', 'samurai', 'shinemaker'];
   // Old links and bookmarks still open /items.html: show the clean address instead.
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(history.state, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -116,11 +116,20 @@
     });
   }
   document.querySelectorAll('.wiki').forEach(initWiki);
+  var showTabs = function (btn) {
+    window.scrollTo(0, btn.closest('.wiki').getBoundingClientRect().top + window.pageYOffset - 90);
+  };
+  // Page opened with a tab in the address (footer links, cards of the home page).
+  window.addEventListener('load', function () {
+    var id = decodeURIComponent(location.hash.slice(1)).replace(/"/g, '');
+    var btn = id && document.querySelector('.wiki__nav-item.active[data-open-tab="' + id + '"]');
+    if (btn && window.pageYOffset < 10) showTabs(btn);
+  });
   // Links to a tab on the same page (e.g. footer "game rules" -> wiki#rules while on the wiki) only change the hash.
   window.addEventListener('hashchange', function () {
     var id = decodeURIComponent(location.hash.slice(1));
     var btn = id && document.querySelector('.wiki__nav-item[data-open-tab="' + id.replace(/"/g, '') + '"]');
-    if (btn && !btn.classList.contains('active')) btn.click();
+    if (btn && !btn.classList.contains('active')) { btn.click(); showTabs(btn); }
   });
 
   // Race selector (Gameplay pages): an orange glider slides under the picked race and only the classes

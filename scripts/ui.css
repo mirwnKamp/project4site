@@ -36,7 +36,6 @@
 @keyframes p4-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes p4-slide { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
 @keyframes p4-zoom { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
-@keyframes p4-tick { from { opacity: .35; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Top menu ---------- */
 .nav__links-item a { position: relative; }
@@ -57,7 +56,22 @@
 /* ---------- Header ---------- */
 .header__content-logo-center img { animation: p4-zoom 1.1s var(--p4-ease) both; }
 .header__content-timer:not([hidden]) { animation: p4-up .8s .3s var(--p4-ease) both; }
-.header__content-timer-time-num.p4-tick { animation: p4-tick .45s var(--p4-ease); }
+/* Countdown digits on a drum: the turn axis lies behind the digit (transform-origin z). The old digit breaks into a shadow, the new one forms out of it.
+   Fixed width: the digits of Cinzel have different widths and the neighbour would move. */
+.p4-digit { display: inline-grid; width: .66em; justify-items: center; perspective: 4em; }
+.p4-digit > span { grid-area: 1 / 1; transform-origin: 50% 50% -.7em; backface-visibility: hidden; }
+.p4-digit__in { animation: p4-digit-in .45s cubic-bezier(.3, .1, .2, 1) both; }
+.p4-digit__out { animation: p4-digit-out .45s cubic-bezier(.3, .1, .2, 1) both; }
+@keyframes p4-digit-in {
+    from { transform: rotateX(100deg) scaleX(1.25); opacity: 0; filter: blur(.16em) brightness(.25); text-shadow: 0 -.2em .12em, 0 -.45em .22em; }
+    55% { opacity: .8; filter: blur(.05em) brightness(.6); }
+    to { transform: none; filter: blur(0) brightness(1); text-shadow: 0 0 0 transparent, 0 0 0 transparent; }
+}
+@keyframes p4-digit-out {
+    from { filter: blur(0) brightness(1); text-shadow: 0 0 0 transparent, 0 0 0 transparent; }
+    35% { opacity: .8; filter: blur(.06em) brightness(.45); }
+    to { transform: rotateX(-100deg) scaleX(1.25); opacity: 0; filter: blur(.2em) brightness(.15); text-shadow: 0 -.2em .12em, 0 -.45em .22em; }
+}
 .button { transition: box-shadow .3s, transform .3s var(--p4-ease); }
 .button:hover { box-shadow: 0 0 18px var(--p4-glow), 0 0 1px 0 #ff9d00 inset; transform: translateY(-1px); }
 
@@ -437,6 +451,12 @@ body.body { color: var(--p4-text); font-family: var(--p4-sans); }
 .table__tr:first-child { background: rgba(212, 168, 90, .1); color: var(--p4-gold-light); }
 .table__tr:nth-child(even) { background: rgba(255, 255, 255, .025); }
 .table__td { border-color: rgba(212, 168, 90, .1); }
+/* Columns line up: every cell has the same width, the first (the label) is double. */
+@media (min-width: 769px) {
+    .table__tr { width: 100%; }
+    .table__td { flex: 1 1 0; width: auto; min-width: 0; }
+    .table__td:first-child { flex-grow: 2; }
+}
 @media (max-width: 1024px) {
     .wiki__nav { background: rgba(15, 18, 26, .97); }
     .wiki__nav-item, .wiki__nav-item:last-child { border: 1px solid rgba(212, 168, 90, .3); border-radius: 999px; }
@@ -456,7 +476,11 @@ body.body { color: var(--p4-text); font-family: var(--p4-sans); }
 .footer__cpr-title { color: var(--p4-gold-light); }
 .footer__cpr-links-item a { color: #cfc8b8; }
 .footer__cpr-links-item a:hover { color: var(--p4-gold-light); }
-.progress-wrap { box-shadow: inset 0 0 0 2px rgba(212, 168, 90, .25); }
+/* Back to top: the 4 of the logo fills from the bottom as the page scrolls (--p 0..1, top.js). */
+.progress-wrap { width: 48px; height: 48px; background: rgba(10, 11, 16, .85); box-shadow: inset 0 0 0 2px rgba(212, 168, 90, .25); }
+.progress-wrap::before, .progress-wrap::after { content: ''; position: absolute; inset: 8px; background: url('../main-page/4only.png') center / contain no-repeat; }
+.progress-wrap::before { opacity: .3; filter: grayscale(1) brightness(2); }
+.progress-wrap::after { clip-path: inset(calc(96% - var(--p, 0) * 92%) 0 0 0); }
 .progress-wrap svg.progress-circle path { stroke: var(--p4-accent); }
 
 @media (max-width: 680px) {
@@ -483,4 +507,27 @@ body.body { color: var(--p4-text); font-family: var(--p4-sans); }
     @view-transition { navigation: none; }
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .p4-reveal { opacity: 1; transform: none; }
+}
+
+/* Closed tabs are only invisible (position: absolute): without this the tallest one stretches the page below the footer on phones. */
+.wiki__content:not(.active) { max-height: 0; overflow: hidden; }
+/* The side margins are part of the width (100% + margins made the page scroll sideways on phones). */
+.p4-stage { width: calc(100% - 40px); }
+
+/* Start page: numbered steps of the beta, coming-soon box of the live server */
+.p4-steps, .p4-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 20px; list-style: none; margin: 34px auto 0; padding: 0 20px; counter-reset: step; }
+.p4-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 34px auto 60px; }
+.p4-step { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 34px 28px 28px; color: #bdb6a6; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.p4-step h3 { margin: 0; font: 700 20px/1.25 var(--p4-serif); color: var(--p4-gold-light); }
+.p4-steps .p4-step h3::before { counter-increment: step; content: counter(step); position: absolute; top: -20px; left: 24px; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--p4-pill-active); color: #1a1206; font: 700 18px/1 var(--p4-serif); }
+.p4-step p, .p4-soon p { margin: 0; }
+.p4-step b { color: #e9e4d8; }
+.p4-step .p4-btn { margin-top: auto; }
+.p4-soon { margin: 34px 20px 80px; padding: 56px 28px; text-align: center; color: #bdb6a6; line-height: 1.6; }
+.p4-soon__big { font: 700 40px/1.2 var(--p4-serif); color: var(--p4-gold-light); margin-bottom: 12px; }
+@media (max-width: 1024px) { .p4-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+    .p4-steps, .p4-notes { grid-template-columns: minmax(0, 1fr); }
+    .p4-soon__big { font-size: 30px; }
+    .p4-step .p4-btn { width: 100%; }
 }
