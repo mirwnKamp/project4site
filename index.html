@@ -23,10 +23,10 @@
   <meta name="viewport" content="width=device-width" >
   <link rel="shortcut icon" href="main-page/4only.png" >
   <link rel="icon" href="main-page/4only.png" >
-  <link rel="stylesheet" href="scripts/main.css?v=202612020102" >
+  <link rel="stylesheet" href="scripts/main.css?v=202612081933" >
   <link rel="apple-touch-icon" sizes="256x256" href="main-page/4only.png" >
-  <link rel="stylesheet" href="scripts/top.css?v=202612020102">
-<link rel="stylesheet" href="scripts/ui.css?v=202612020102">
+  <link rel="stylesheet" href="scripts/top.css?v=202612081933">
+<link rel="stylesheet" href="scripts/ui.css?v=202612081933">
   <style>
      .preload {
      background-color: #1d1a19;
@@ -45,6 +45,7 @@
    <body class="body">
    <div class="wrapper">
         <header class="header p4-hero">
+          <div class="p4-hero__media" aria-hidden="true"><img class="p4-hero__poster" src="main-page/art/hero.webp" alt=""><canvas class="p4-embers"></canvas></div>
           <nav class="nav">
             <div class="flex-sc content-area"><a href="./" class="flex-cc nav__logo"><img alt="" src="main-page/4only.png"></a> 
               <div class="flex-sc nav__links">
@@ -113,6 +114,14 @@
           <div class="p4-status__cell"><span class="p4-dot"></span><div><div class="p4-status__k">Live server</div><div class="p4-status__v">Coming soon</div></div></div>
         </section>
 
+        <section class="section p4-journey" id="journey">
+          <div class="content-area p4-tiles">
+            <a class="p4-tile" href="startgame"><img src="main-page/art/card-start.webp" alt="" loading="lazy"><span class="p4-tile__n">01</span><span class="p4-tile__body"><span class="p4-tile__eyebrow">Beta server · open now</span><span class="p4-tile__title">Start Game</span><span class="p4-tile__text">Download the launcher and play the beta today.</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="p4-tile" href="wiki#rb"><img src="main-page/art/card-raids.webp" alt="" loading="lazy"><span class="p4-tile__n">02</span><span class="p4-tile__body"><span class="p4-tile__eyebrow">Raids &amp; bosses</span><span class="p4-tile__title">Hunt the giants</span><span class="p4-tile__text">Field raids, the Lord of Pages and the epic bosses.</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="p4-tile" href="class"><img src="main-page/art/card-classes.webp" alt="" loading="lazy"><span class="p4-tile__n">03</span><span class="p4-tile__body"><span class="p4-tile__eyebrow">Nine races</span><span class="p4-tile__title">Choose your path</span><span class="p4-tile__text">Every class guide, skill and build in one place.</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </section>
+
         <section class="section features">
           <div class="flex-cc section__title">
             <div class="section__title-left"></div>
@@ -155,6 +164,16 @@
           </div>
         </section>
 
+        <section class="p4-world" aria-label="The world">
+          <div class="p4-world__bg" data-parallax style="background-image: url('main-page/art/world.webp')"></div>
+          <div class="p4-world__text">
+            <div class="p4-band__eyebrow">The world of Lineage II</div>
+            <h2>Every road has a story</h2>
+            <p>Guillotine Fortress, the Cemetery and the Ruins of Despair. Clans, sieges and the Olympiad. Slow and fair progress, where every level counts.</p>
+            <a class="p4-btn" href="wiki#zones">Explore the zones</a>
+          </div>
+        </section>
+
         <section class="section p4-band-wrap">
           <div class="content-area">
             <div class="p4-band p4-frame">
@@ -165,6 +184,13 @@
                 <a class="p4-btn" href="class">Explore classes</a>
               </div>
             </div>
+          </div>
+        </section>
+        <section class="p4-cta">
+          <div class="p4-cta__bg" data-parallax style="background-image: url('main-page/art/cta.webp'); background-position: 55% 6%"></div>
+          <div class="content-area p4-cta__in">
+            <div><div class="p4-band__eyebrow">Beta server</div><h2>Play the beta now</h2><p>One launcher installs the whole game and every update.</p></div>
+            <a class="p4-btn p4-btn--gold" href="startgame">Download Client</a>
           </div>
         </section>
         		<div class="progress-wrap"><svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102"><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/></svg></div>
@@ -194,17 +220,17 @@
 </footer>
 	</div>
      
-<link rel="stylesheet" href="scripts/fontawesome.css?v=202612020102" >
-<script src="scripts/jquery.min.js?v=202612020102" ></script>
-<script src="scripts/navigation.js?v=202612020102" ></script>
-<script src="scripts/timers.js?v=202612020102" ></script>
-<script src="scripts/MVisionToggleClass.js?v=202612020102"></script>
-<script src="scripts/wiki.js?v=202612020102"></script>
-<script src="scripts/tablesizer.js?v=202612020102"></script>
-<script src="scripts/scripts.js?v=202612020102"></script>
-<script src="scripts/streams.js?v=202612020102"></script>
-<script src="scripts/top.js?v=202612020102"></script>
-<script src="scripts/ui.js?v=202612020102"></script>
-<script src="scripts/status.js?v=202612020102"></script>
+<link rel="stylesheet" href="scripts/fontawesome.css?v=202612081933" >
+<script src="scripts/jquery.min.js?v=202612081933" ></script>
+<script src="scripts/navigation.js?v=202612081933" ></script>
+<script src="scripts/timers.js?v=202612081933" ></script>
+<script src="scripts/MVisionToggleClass.js?v=202612081933"></script>
+<script src="scripts/wiki.js?v=202612081933"></script>
+<script src="scripts/tablesizer.js?v=202612081933"></script>
+<script src="scripts/scripts.js?v=202612081933"></script>
+<script src="scripts/streams.js?v=202612081933"></script>
+<script src="scripts/top.js?v=202612081933"></script>
+<script src="scripts/ui.js?v=202612081933"></script>
+<script src="scripts/status.js?v=202612081933"></script>
 </body>
 </html>
